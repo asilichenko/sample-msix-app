@@ -1,0 +1,4 @@
+pyinstaller
+lxml-stubs
+lxml
+pyyaml
