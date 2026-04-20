@@ -40,6 +40,8 @@ def sign_with_signtool(*,
     Довірені кореневі центри / Certificates /
     """
 
+    print('> signing MSIX')
+
     cmd = [
         signtool_path_str, "sign",
         "/fd", "SHA256",
