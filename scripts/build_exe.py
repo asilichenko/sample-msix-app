@@ -63,6 +63,8 @@ def build(*,
           icon: str = '',
           build_path: Path,
           dist_path: Path) -> Path:
+    print('> building exe')
+
     render_spec(
         spec_template_path=spec_template_path,
         spec_path=spec_path,
