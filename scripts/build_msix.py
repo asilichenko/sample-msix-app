@@ -109,6 +109,8 @@ def build(*,
           build_path: Path,
           dist_path: Path
           ) -> str:
+    print('> building MSIX')
+
     prepare_package(
         manifest_template_path=manifest_template_path,
         package_name=package_name,
