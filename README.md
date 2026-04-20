@@ -57,6 +57,41 @@ exe-файл, який можна запустити, а потім запаку
    а пароль від сертифікату має бути записаний в файл `.env`: `CERT_PASSWORD=your_password`
 6. Створений пакет буде в теці `./dist/`
 
+
+## Особливості %LOCALAPPDATA%
+
+При запуску програми з MSIX-пакета, Windows автоматично віртуалізує доступ до деяких директорій, наприклад - 
+`%LOCALAPPDATA%`.
+
+Якщо програма звертається до файлу всередині такої директорії, то запит автоматично перенаправляється в
+сховану директорію `%LOCALAPPDATA%\Packages\PackageFamilyName\LocalCache\Local\`, а програма не бачить цієї підміни.
+
+Якщо тільки не:
+
+> In response to a file open command, the OS will open the file from the per-user, per-package location first. 
+> If that location doesn't exist, then the OS will attempt to open the file from the real AppData location. 
+> If the file is opened from the real AppData location, then no virtualization for that file occurs.
+
+Щоб обійти цю особливість у випадку, коли ви тестуєте/запускаєте голу програму без MSIX пакета, 
+а потім на тій же машині - вже з MSIX пакета:
+
+1. Використовуючи Win32 API робимо запит на ім'я сімейства поточного MSIX-пакета.
+2. Якщо не отримали нічого - це звичайний запуск без MSIX, отже використовуємо "звичайну" назву директорії 
+   в `%LOCALAPPDATA%`.
+3. Якщо отримали назву сімейства - використовуємо "модифіковану" назву директорії в `%LOCALAPPDATA%`.
+
+Плюс такого підходу в тому, що не доведеться хардкодити віртуальний шлях, 
+а Windows буде звертатися до різних директорій залежно від того як запущено програму.
+
+Наприклад:
+- `%LOCALAPPDATA%/MyApp/` - для звичайного запуску
+- `%LOCALAPPDATA%/Packages/PackageFamilyName/LocalCache/Local/MyApp_msix/` - автоматично для MSIX-запуску
+
+Див. відповідні скрипти:
+- [win32_util.py](sample_msix_app/win32_util.py)
+- [appdata_util.py](sample_msix_app/appdata_util.py)
+
+
 ## Додаткові матеріали
 
 - [PFX: Цифровий підпис для Microsoft Store](https://medium.com/@asilichenko/pfx-цифровий-підпис-для-microsoft-store-dc97a484af40)
@@ -65,6 +100,8 @@ exe-файл, який можна запустити, а потім запаку
   [Як створити MSIX пакет для власної програми](https://medium.com/@asilichenko/як-створити-msix-пакет-для-власної-програми-f312e63aea61)
 - Відео: [Як створити MSIX пакет для власної програми](https://www.youtube.com/watch?v=GGudwNrRSlo)
 - [Windows SDK downloads](https://learn.microsoft.com/en-us/windows/apps/windows-sdk/downloads)
+- [An overview of Package Identity in Windows apps](https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/package-identity-overview)
+  Package Full Name, Package Family Name, ResourceId, etc.
 
 ## 📜 Ліцензія
 
