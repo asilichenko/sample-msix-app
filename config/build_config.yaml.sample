@@ -1,0 +1,18 @@
+app:
+  exe_name: SampleMsixApp.exe
+  exe_display_name: Sample MSIX App
+  exe_description: Application to test pack, install and run application as MSIX
+
+package:
+  name: PublisherName.PackageName
+  display_name: Package Display Name
+  publisher: CN=Publisher
+  publisher_display_name: Publisher Display Name
+
+signing:
+  cert_file: C:\cert\Publisher.pfx
+  # пароль — через змінну оточення CERT_PASSWORD
+
+tools:
+  makeappx: C:\Program Files (x86)\Windows Kits\10\App Certification Kit\MakeAppx.exe
+  signtool: C:\Program Files (x86)\Windows Kits\10\App Certification Kit\signtool.exe
