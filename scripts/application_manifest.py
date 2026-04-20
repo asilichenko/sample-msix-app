@@ -54,7 +54,7 @@ def render_manifest(*,
 
 if __name__ == '__main__':
     render_manifest(
-        manifest_template_path=Path('../packaging/msix/AppxManifest.xml'),
+        manifest_template_path=Path('../packaging/msix/AppxManifest-template.xml'),
         name="Package Name",
         publisher="Publisher",
         version="1.0.0.0",
